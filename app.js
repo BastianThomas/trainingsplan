@@ -425,7 +425,7 @@ function newPwScreen(msg){gate(`<h1>Neues Passwort</h1>${msg?`<p class="warnt">$
 const deErr=e=>{const m=(e&&e.message)||'';if(/Invalid login/i.test(m))return 'E-Mail oder Passwort stimmt nicht.';if(/not confirmed/i.test(m))return 'Bitte bestätige zuerst den Link in deiner E-Mail.';if(/already registered/i.test(m))return 'Für diese E-Mail gibt es schon ein Konto. Bitte anmelden.';if(/Signups not allowed/i.test(m))return 'Neue Konten sind in deinem Supabase-Projekt abgeschaltet.';if(/fetch|network/i.test(m))return 'Keine Verbindung zur Datenbank. Stimmt die Projekt-URL?';return m||'Das hat nicht geklappt.'};
 document.addEventListener('submit',async e=>{
   const f=e.target;e.preventDefault();
-  if(f.id==='cf'){const url=$('#cu').value.trim().replace(/\/+$/,''),key=$('#ck').value.trim();if(!/^https:\/\/.+/.test(url)){setupScreen('Die Projekt-URL beginnt mit https://');return}
+  if(f.id==='cf'){const url=$('#cu').value.trim().replace(/\/(rest|auth)\/v1\/?$/,'').replace(/\/+$/,''),key=$('#ck').value.trim();if(!/^https:\/\/.+/.test(url)){setupScreen('Die Projekt-URL beginnt mit https://');return}
     try{localStorage.setItem('tp-config',JSON.stringify({url,key}))}catch(x){}location.reload();return}
   if(f.id==='lf'){const mode=(e.submitter&&e.submitter.dataset.m)||'in',email=$('#le').value.trim(),password=$('#lp').value;
     f.querySelectorAll('button').forEach(b=>b.disabled=true);

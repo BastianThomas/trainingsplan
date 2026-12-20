@@ -36,4 +36,4 @@ Unter **Pläne → Daten** lassen sich alle Daten als JSON-Datei sichern (z. B. 
 - `vendor/supabase.js`: Supabase-Bibliothek 2.120.0 (MIT-Lizenz)
 - `supabase/setup.sql`: Tabelle und Zugriffsregeln
 
-Nach Änderungen an den Dateien in `sw.js` die Versionsnummer (`tp-v1`) erhöhen, damit iPhone und iPad die neue Version laden.
+Nach Änderungen an den Dateien in `sw.js` die Versionsnummer (`tp-v2`) erhöhen, damit iPhone und iPad die neue Version laden.
